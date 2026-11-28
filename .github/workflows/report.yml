@@ -1,0 +1,14 @@
+name: GHA ARTIFACTS
+on: push
+jobs:
+  build-artifacts:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Step 1
+        run: date > report.txt
+      - name: Step 2
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-report
+          path: report.txt
+          retention-days: 5
