@@ -1,0 +1,15 @@
+name: Announce
+description: Announce which app a job is building
+inputs:
+  app-name:
+    description: Name of the app being built
+    required: true
+runs:
+  using: composite
+  steps:
+    - name: Announce app
+      shell: bash
+      env:
+        APP_NAME: ${{ inputs.app-name }}
+      run: |
+        echo "Building app: $APP_NAME"
