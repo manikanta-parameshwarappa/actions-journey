@@ -5,10 +5,13 @@ runs:
   steps:
     - name: Print branch
       shell: bash
-      run: echo "Branch: ${{ github.ref_name }}"
+      run: |
+        echo "Branch: ${{ github.ref_name }}"
     - name: Print commit
       shell: bash
-      run: echo "Commit: ${{ github.sha }}"
+      run: |
+        echo "Commit: ${{ github.sha }}"
     - name: Print actor
       shell: bash
-      run: echo "Triggered by: ${{ github.actor }}"
+      run: |
+        echo "Triggered by: ${{ github.actor }}"
